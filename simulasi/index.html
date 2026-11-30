@@ -292,7 +292,6 @@ body.locked .exam,body.locked .result{-webkit-user-select:none;user-select:none;
         <li>Waktu dihitung oleh server. Jawaban terkumpul otomatis saat waktu habis.</li>
       </ol>
     </div>
-    <div class="by">Pemateri: Dr. Ea Cahya Septia Mahen, S.Pd., M.Si. · Dr. Dindin Nasrudin, M.Pd. · Saepudin Rahmatullah, M.Si.</div>
   </section>
   <form class="lcard" id="form" novalidate>
     <h2>Masuk ujian</h2>
@@ -338,7 +337,7 @@ body.locked .exam,body.locked .result{-webkit-user-select:none;user-select:none;
 /* ======================================================================
    ALAMAT SERVER — ganti dengan URL Aplikasi Web Apps Script (berakhiran /exec)
    ====================================================================== */
-const API_URL = 'https://script.google.com/macros/s/AKfycbwGzS4PFU8iv-t_pm2NTaQMtErC8onDsK0HoaOYjcZIYghSZPhB9azRuU-T1ad3D5I/exec';
+const API_URL = 'https://script.google.com/macros/s/AKfycbw3KUvAApPmwKXxQxliGVrY-Nc0KpZbxWxh5KZgBiiYzW1yAWtaG6ngsbdwf-t7xaxP/exec';
 
 const L = ['A','B','C','D','E'];
 const KEY = 'cat-sim-2026';
@@ -660,7 +659,7 @@ async function buildPDF(){
   page.drawRectangle({ x: 0, y: H - 92, width: W, height: 92, color: K.dark });
   page.drawText('LAPORAN HASIL SIMULASI CAT SKD CPNS', { x: M, y: H - 44, size: 17, font: FB, color: K.white });
   page.drawText('Pelatihan Persiapan Tes CPNS 2026 · Seleksi Kompetensi Dasar (TWK, TIU, TKP)', { x: M, y: H - 63, size: 9.5, font: F, color: K.gold });
-  page.drawText(pdfClean('Pemateri: Dr. Ea Cahya Septia Mahen, S.Pd., M.Si. · Dr. Dindin Nasrudin, M.Pd. · Saepudin Rahmatullah, M.Si.'), { x: M, y: H - 78, size: 7.5, font: F, color: rgb(.93,.87,.89) });
+  page.drawText(pdfClean('Pelatihan Persiapan Tes CPNS 2026'), { x: M, y: H - 78, size: 7.5, font: F, color: rgb(.93,.87,.89) });
   y = H - 110;
 
   const tgl = new Date(S.result.finishedAt || Date.now()).toLocaleString('id-ID', { dateStyle: 'long', timeStyle: 'short' });
