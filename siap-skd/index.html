@@ -100,6 +100,33 @@ h2{font-size:30px;line-height:1.2;margin:6px 0 10px;letter-spacing:-.02em}
 .order ul{margin:0 0 18px;padding-left:20px;font-size:14.5px;opacity:.95}
 .order li{margin:4px 0}
 .order .btn{width:100%;position:relative;z-index:1}
+.ofm,.odone{background:var(--card);border-radius:24px;box-shadow:0 16px 40px rgba(86,20,42,.1);border:1px solid var(--line);overflow:hidden}
+.oh{background:linear-gradient(150deg,#8A2439,var(--brand-2));color:#fff;padding:18px 20px}
+.oh h3{margin:0 0 2px;font-size:20px}.oh p{margin:0;opacity:.88;font-size:14px}
+.ob{padding:18px 20px 20px;display:grid;gap:14px}
+.f{display:grid;gap:6px;font-size:14px}
+.f>span{font-weight:800;color:#3A1220}.f em{font-style:normal;font-weight:500;color:var(--muted)}
+.f input:not([type=radio]):not([type=file]){font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#FCFAF9;outline:none;width:100%}
+.f input:focus{border-color:var(--brand);background:#fff}
+.f small{color:var(--muted);font-size:12.5px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg label{cursor:pointer;position:relative}.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg b{display:block;text-align:center;padding:12px;border:1.5px solid var(--line);border-radius:12px;font-size:15px;background:#FCFAF9}
+.seg input:checked+b{border-color:var(--brand);background:#F7ECEA;color:var(--brand)}
+.drop{display:flex;align-items:center;gap:12px;border:2px dashed #E2C9BF;border-radius:14px;padding:14px;cursor:pointer;background:#FFFCFA}
+.drop.has{border-style:solid;border-color:var(--ok);background:#F2FAF5}
+.drop .di{flex:0 0 42px;height:42px;border-radius:12px;background:var(--gold-soft);color:var(--brand);display:grid;place-items:center}
+.drop .di svg{width:22px;height:22px}
+.drop .dt{flex:1;min-width:0;display:grid}.drop .dt b{font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.drop .dt small{color:var(--muted);font-size:12.5px}
+.drop img{width:52px;height:52px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.agree{display:flex;gap:10px;font-size:14px;align-items:flex-start;line-height:1.45}.agree input{margin-top:3px;width:18px;height:18px;accent-color:var(--brand)}
+.omsg{margin:0;min-height:20px;font-size:13.5px;color:#A12B2B;text-align:center}.omsg.info{color:var(--muted)}
+.ofm .btn{width:100%}
+.ofm .btn[disabled]{opacity:.6}
+.odone{padding:28px 22px;text-align:center}
+.odone .ok{width:72px;height:72px;border-radius:50%;background:#E6F4EC;color:var(--ok);display:grid;place-items:center;margin:0 auto 14px}
+.odone .ok svg{width:36px;height:36px}
+.odone h3{margin:0 0 8px;font-size:22px}.odone p{margin:0 0 10px;color:var(--muted)}.odone p b{color:var(--ink)}.odone .small{font-size:13.5px}
 /* faq */
 .faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:10px}
 .faq summary{cursor:pointer;font-weight:800;font-size:16px;list-style:none;display:flex;justify-content:space-between;gap:10px}
@@ -183,7 +210,7 @@ footer b{color:#fff}
   <h2>Tiga langkah mudah</h2>
   <div class="steps">
     <div class="st"><b>Transfer Rp75.000</b><p>Bayar ke salah satu rekening BSI atau BRI di bawah, lalu simpan bukti transfernya.</p></div>
-    <div class="st"><b>Isi formulir pemesanan</b><p>Lengkapi data diri dan unggah bukti transfer melalui formulir pemesanan.</p></div>
+    <div class="st"><b>Isi formulir pemesanan</b><p>Lengkapi data diri dan unggah bukti transfer langsung di halaman ini.</p></div>
     <div class="st"><b>Terima kode akses</b><p>Setelah pembayaran diverifikasi, admin mengirimkan kode akses dan tautan unduh aplikasi ke WhatsApp Anda.</p></div>
   </div>
 </div></section>
@@ -191,7 +218,7 @@ footer b{color:#fff}
 <section class="blk" id="pesan"><div class="wrap">
   <div class="eyebrow">Pembayaran</div>
   <h2>Pesan Siap SKD 2026</h2>
-  <p class="sub">Transfer sesuai nominal, lalu isi formulir pemesanan dengan melampirkan bukti transfer.</p>
+  <p class="sub">Transfer sesuai nominal, lalu isi formulir di bawah ini dengan melampirkan bukti transfer.</p>
   <div class="pay">
     <div class="bill">
       <div class="tot"><span>Total pembayaran</span><div><s>Rp250.000</s><strong>Rp75.000</strong></div></div>
@@ -199,12 +226,31 @@ footer b{color:#fff}
       <div class="acc"><span class="bk bri">BRI</span><div class="tx"><small>Bank Rakyat Indonesia</small><b>732801029379530</b><i id="anBri"></i></div><button class="copy" data-copy="732801029379530">Salin</button></div>
       <p class="note">Pastikan nominal transfer Rp75.000 dan simpan bukti transfer (tangkapan layar atau foto struk).</p>
     </div>
-    <div class="order">
-      <h3>Sudah transfer?</h3>
-      <p>Isi formulir pemesanan berikut. Siapkan:</p>
-      <ul><li>Nama lengkap</li><li>Nomor WhatsApp aktif</li><li>Bukti transfer</li></ul>
-      <a class="btn" id="formBtn" href="#" target="_blank" rel="noopener">Isi Formulir Pemesanan</a>
-      <p class="mini" id="formNote" style="opacity:.85;margin-top:10px"></p>
+    <form class="ofm" id="ofm" novalidate>
+      <div class="oh"><h3>Formulir pemesanan</h3><p>Sudah transfer? Lengkapi data berikut.</p></div>
+      <div class="ob">
+        <label class="f"><span>Nama lengkap</span><input id="oNama" autocomplete="name" maxlength="80" placeholder="Nama Anda"></label>
+        <label class="f"><span>Nomor WhatsApp</span><input id="oWa" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="08xxxxxxxxxx"><small>Kode akses dikirim ke nomor ini.</small></label>
+        <label class="f"><span>Email <em>(opsional)</em></span><input id="oEmail" type="email" autocomplete="email" maxlength="100" placeholder="nama@email.com"></label>
+        <div class="f"><span>Transfer ke bank</span><div class="seg" role="radiogroup"><label><input type="radio" name="oBank" value="BSI"><b>BSI</b></label><label><input type="radio" name="oBank" value="BRI"><b>BRI</b></label></div></div>
+        <label class="f"><span>Nama pemilik rekening pengirim</span><input id="oPengirim" maxlength="80" placeholder="Sesuai nama di bukti transfer"></label>
+        <div class="f"><span>Bukti transfer</span>
+          <label class="drop" id="drop"><input type="file" id="oFile" accept="image/jpeg,image/png,image/webp,application/pdf" hidden>
+            <span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
+            <span class="dt" id="dropT"><b>Pilih foto atau PDF</b><small>Tangkapan layar atau foto struk, maks. 6 MB</small></span>
+            <img id="prev" alt="" hidden>
+          </label>
+        </div>
+        <label class="agree"><input type="checkbox" id="oSetuju"> <span>Saya sudah mentransfer <b>Rp75.000</b> dan data di atas benar.</span></label>
+        <p class="omsg" id="oMsg" role="status"></p>
+        <button class="btn dark" id="oGo" type="submit">Kirim Pesanan</button>
+      </div>
+    </form>
+    <div class="odone" id="odone" hidden>
+      <div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h3>Pesanan diterima</h3>
+      <p id="doneT"></p>
+      <p class="small">Simpan nomor pesanan Anda. Admin akan menghubungi Anda melalui WhatsApp.</p>
     </div>
   </div>
 </div></section>
@@ -224,15 +270,60 @@ footer b{color:#fff}
 
 <script>
 /* ===== PENGATURAN ===== */
-var FORM_URL = '';          // tempel tautan Google Form pemesanan di sini
+var SERVER_URL = 'https://script.google.com/macros/s/AKfycbzJBYsLu_eP4kBP0ktRfW_6JRUCf7ewtoUHLkdpvddTMEQIyFqEq3uMyscgaii_01AbCw/exec'; // server Apps Script aplikasi (pesanan masuk ke sheet "Pesanan")
 var ATAS_NAMA_BSI = '';     // nama pemilik rekening BSI, mis. 'a.n. Nama Pemilik'
 var ATAS_NAMA_BRI = '';     // nama pemilik rekening BRI
 /* ====================== */
 (function(){
-  var fb=document.getElementById('formBtn'), fn=document.getElementById('formNote');
-  if(FORM_URL){ fb.href=FORM_URL; } else { fb.setAttribute('aria-disabled','true'); fb.textContent='Formulir segera tersedia'; fn.textContent='Tautan formulir pemesanan sedang disiapkan.'; }
-  if(ATAS_NAMA_BSI) document.getElementById('anBsi').textContent=ATAS_NAMA_BSI;
-  if(ATAS_NAMA_BRI) document.getElementById('anBri').textContent=ATAS_NAMA_BRI;
+  var $=function(id){return document.getElementById(id)};
+  if(ATAS_NAMA_BSI) $('anBsi').textContent=ATAS_NAMA_BSI;
+  if(ATAS_NAMA_BRI) $('anBri').textContent=ATAS_NAMA_BRI;
+  var FILE=null; // {mime, b64}
+  function msg(t,info){ $('oMsg').textContent=t; $('oMsg').className='omsg'+(info?' info':''); }
+  function kecilkan(file){ return new Promise(function(res,rej){
+    var fr=new FileReader();
+    fr.onerror=function(){ rej(new Error('File tidak bisa dibaca.')); };
+    if(file.type==='application/pdf'){
+      if(file.size>6*1024*1024) return rej(new Error('Ukuran PDF maksimal 6 MB.'));
+      fr.onload=function(){ res({mime:'application/pdf', b64:String(fr.result).split(',')[1], url:''}); }; fr.readAsDataURL(file); return;
+    }
+    fr.onload=function(){ var img=new Image(); img.onload=function(){
+        var M=1600, w=img.naturalWidth, h=img.naturalHeight, k=Math.min(1,M/Math.max(w,h)), c=document.createElement('canvas');
+        c.width=Math.round(w*k); c.height=Math.round(h*k); c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+        var u=c.toDataURL('image/jpeg',.82); res({mime:'image/jpeg', b64:u.split(',')[1], url:u});
+      }; img.onerror=function(){ rej(new Error('Format gambar tidak didukung. Gunakan JPG atau PNG.')); }; img.src=fr.result; };
+    fr.readAsDataURL(file);
+  }); }
+  $('oFile').onchange=function(){
+    var f=this.files&&this.files[0]; if(!f) return;
+    msg('Menyiapkan file…',true);
+    kecilkan(f).then(function(r){ FILE=r; msg('');
+      $('drop').classList.add('has'); $('dropT').innerHTML='<b></b><small>Ketuk untuk mengganti</small>'; $('dropT').querySelector('b').textContent=f.name;
+      if(r.url){ $('prev').src=r.url; $('prev').hidden=false; } else $('prev').hidden=true;
+    }).catch(function(e){ FILE=null; msg(e.message); });
+  };
+  $('ofm').onsubmit=function(e){
+    e.preventDefault();
+    var bank=(document.querySelector('input[name=oBank]:checked')||{}).value||'';
+    var d={ action:'pesan', nama:$('oNama').value.trim(), wa:$('oWa').value.replace(/\D/g,''), email:$('oEmail').value.trim(), bank:bank, pengirim:$('oPengirim').value.trim() };
+    if(d.nama.length<3) return msg('Nama lengkap wajib diisi.');
+    if(d.wa.length<10) return msg('Nomor WhatsApp belum benar.');
+    if(!bank) return msg('Pilih bank tujuan transfer.');
+    if(d.pengirim.length<3) return msg('Nama pemilik rekening pengirim wajib diisi.');
+    if(!FILE) return msg('Unggah bukti transfer terlebih dahulu.');
+    if(!$('oSetuju').checked) return msg('Centang pernyataan bahwa Anda sudah mentransfer.');
+    d.mime=FILE.mime; d.bukti=FILE.b64;
+    var btn=$('oGo'); btn.disabled=true; btn.textContent='Mengirim pesanan…'; msg('Mohon tunggu, sedang mengunggah bukti transfer.',true);
+    fetch(SERVER_URL,{method:'POST',body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(r){
+      if(!r||!r.ok) throw new Error((r&&r.err)||'Pesanan gagal dikirim.');
+      $('doneT').innerHTML='Terima kasih, <b></b>. Nomor pesanan Anda <b>#'+r.no+'</b>. Setelah pembayaran diverifikasi, kode akses dikirim ke WhatsApp <b></b>.';
+      var bs=$('doneT').querySelectorAll('b'); bs[0].textContent=r.nama; bs[2].textContent=r.wa;
+      $('ofm').hidden=true; $('odone').hidden=false; $('odone').scrollIntoView({behavior:'smooth',block:'center'});
+    }).catch(function(e){
+      btn.disabled=false; btn.textContent='Kirim Pesanan';
+      msg(e.message==='Failed to fetch'?'Tidak dapat terhubung. Periksa koneksi internet, lalu coba lagi.':e.message);
+    });
+  };
   function salin(t){ if(navigator.clipboard&&window.isSecureContext) return navigator.clipboard.writeText(t).catch(function(){ return lama(t); }); return lama(t); }
   function lama(t){ var a=document.createElement('textarea'); a.value=t; a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select(); try{document.execCommand('copy')}catch(e){} a.remove(); return Promise.resolve(); }
   document.querySelectorAll('.copy').forEach(function(b){ b.onclick=function(){ salin(b.getAttribute('data-copy')).then(function(){ b.textContent='Tersalin'; b.classList.add('ok'); setTimeout(function(){ b.textContent='Salin'; b.classList.remove('ok'); },1800); }); }; });
